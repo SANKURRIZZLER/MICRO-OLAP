@@ -1,5 +1,7 @@
 # MICRO-OLAP
 
+# micro-olap
+
 A miniature columnar OLAP query engine, built from scratch in Python
 — the same family of ideas behind DuckDB, ClickHouse, and Spark's
 execution layer, scaled down to something you can read end to end.
@@ -28,6 +30,8 @@ principles, one milestone at a time, and measures whether each
 design choice actually helped.
 
 ## Project structure
+
+```
 src/
   column.py            Milestone 1 — Column/Table storage core (values + validity bitmap)
   column_encodings.py  Milestone 2 — dictionary encoding, RLE, delta encoding, bit-packing
@@ -49,26 +53,27 @@ tests/
 
 full_project_recap.md    Full write-up explaining every milestone and every piece of code
 milestone2_recap.md       Deep-dive write-up on the four encodings specifically
+```
+
 ## Running it
 
 Requires Python 3.10+. No dependencies for Milestones 1-5 and 7
 (standard library only). Milestone 6's benchmark needs:
 
--bash
-
+```bash
 pip install pandas duckdb
-
+```
 
 Run any test/demo script directly, e.g.:
 
--bash
+```bash
 python tests/test_bitpacking.py
 python tests/test_query.py
 python tests/benchmark.py
 python tests/repl.py          # interactive: load a CSV, type your own queries
+```
 
-
--What was actually measured
+## What was actually measured
 
 - **Compression**: dictionary encoding + bit-packing together achieved
   a real, verified **64x size reduction** on a 1,000,000-row
@@ -86,5 +91,12 @@ python tests/repl.py          # interactive: load a CSV, type your own queries
   being used as the on-disk chunk serialization format in Milestone
   3, which swallows most of the columnar design's theoretical
   advantage. A natural next step: replace that JSON serialization
+  with the project's own Milestone 2 encoders.
+
+## Roadmap
+
+- [ ] Replace JSON chunk serialization with the project's own
+      dictionary/bit-packing encoders, and re-benchmark
+- [ ] Port the engine to C++ation
   with the project's own Milestone 2 encoders.
 
